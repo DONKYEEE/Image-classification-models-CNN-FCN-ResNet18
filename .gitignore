@@ -1,0 +1,17 @@
+# Środowisko wirtualne i cache Pythona
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ustawienia edytora VS Code
+.vscode/
+
+# Dane (CIFAR-10) - zachowaj tylko .gitkeep
+data/*
+!data/.gitkeep
+
+# Zapisane wagi modeli - zachowaj tylko .gitkeep
+model_save/*
+!model_save/.gitkeep
