@@ -16,15 +16,3 @@ Klasyfikacja obrazów ze zbioru **CIFAR-10** (32×32 px, 10 klas) przy użyciu t
 - `test_images/` – przykładowe zdjęcia do testowania klasyfikacji
 - `report/` – materiały i sprawozdanie końcowe
 
-## Uruchomienie
-
-Aktywacja środowiska wirtualnego w VS Code (PowerShell):
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Zapis zmian w Git:
-```powershell
-git add .
-git commit -m "Opis zmian"
-```
