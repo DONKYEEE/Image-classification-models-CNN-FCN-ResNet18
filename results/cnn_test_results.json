@@ -1,0 +1,10 @@
+{
+    "model_name": "cnn",
+    "architecture": "ConvolutionNet",
+    "test_size": 10000,
+    "test_loss": 1.0701282705307007,
+    "test_accuracy": 0.628,
+    "loss_function": "CrossEntropyLoss",
+    "device": "cpu",
+    "predictions_file": "cnn_test_predictions.npz"
+}

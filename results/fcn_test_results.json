@@ -1,0 +1,10 @@
+{
+    "model_name": "fcn",
+    "architecture": "FCN",
+    "test_size": 10000,
+    "test_loss": 0.6976719539642334,
+    "test_accuracy": 0.7589,
+    "loss_function": "CrossEntropyLoss",
+    "device": "cpu",
+    "predictions_file": "fcn_test_predictions.npz"
+}
