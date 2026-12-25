@@ -1,4 +1,4 @@
-"""Skrypt uruchamiający w jednej pętli trening, testowanie i generowanie wykresów dla wszystkich modeli."""
+"""Skrypt uruchamiający w jednej pętli trening, testowanie i generowanie wykresów dla wszystkich modeli"""
 
 import json
 import torch

@@ -1,4 +1,4 @@
-"""Generowanie wymaganych wykresów i macierzy pomyłek z zapisanych wyników JSON/NPZ."""
+"""Generowanie wymaganych wykresów"""
 
 import json
 from pathlib import Path
