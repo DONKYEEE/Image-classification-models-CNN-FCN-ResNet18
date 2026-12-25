@@ -1,0 +1,10 @@
+{
+    "model_name": "resnet",
+    "architecture": "ResNet18",
+    "test_size": 10000,
+    "test_loss": 0.5613156888008117,
+    "test_accuracy": 0.8115,
+    "loss_function": "CrossEntropyLoss",
+    "device": "cuda",
+    "predictions_file": "resnet_test_predictions.npz"
+}
