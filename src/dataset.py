@@ -8,7 +8,7 @@ import torchvision.transforms as transforms
 from src.config import BATCH_SIZE, DATA_DIR, SEED, VAL_SPLIT
 
 
-def get_dataloaders():
+def get_dataloaders(batch_size: int = BATCH_SIZE):
     
     """Zwraca DataLoadery: (train_loader, val_loader, test_loader)"""
 
@@ -30,8 +30,8 @@ def get_dataloaders():
     generator = torch.Generator().manual_seed(SEED)
     trainset, valset = random_split(full_trainset, [train_size, val_size], generator=generator)
 
-    train_loader = DataLoader(trainset, batch_size=BATCH_SIZE, shuffle=True, num_workers=0)
-    val_loader = DataLoader(valset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
-    test_loader = DataLoader(testset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
+    train_loader = DataLoader(trainset, batch_size=batch_size, shuffle=True, num_workers=0)
+    val_loader = DataLoader(valset, batch_size=batch_size, shuffle=False, num_workers=0)
+    test_loader = DataLoader(testset, batch_size=batch_size, shuffle=False, num_workers=0)
 
     return train_loader, val_loader, test_loader

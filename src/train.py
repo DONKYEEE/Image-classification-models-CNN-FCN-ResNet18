@@ -10,12 +10,14 @@ import time
 
 from src.config import (
     BATCH_SIZE,
+    CIFAR10_CLASSES,
     DEVICE,
     EARLY_STOPPING_PATIENCE,
     MODEL_SAVE_DIR,
     RESULTS_DIR,
     SEED,
 )
+from src.evaluate import compute_confusion_matrix, compute_metrics
 
 
 def train_one_epoch(model, train_loader, loss_function, optimizer, batch_size):
@@ -195,7 +197,7 @@ def train_model(model, train_loader, val_loader, model_name, epochs, learning_ra
     return model, history
 
 def test_model(model, test_loader, model_name):
-    """Wczytuje zapisane wagi i testuje model na zbiorze testowym."""
+    """Wczytuje zapisane wagi, testuje model i wyświetla macierz pomyłek oraz metryki."""
     weights_path = MODEL_SAVE_DIR / f"{model_name}.pth"
 
     model.load_state_dict(
@@ -207,8 +209,11 @@ def test_model(model, test_loader, model_name):
         model,
         test_loader,
         nn.CrossEntropyLoss(),
-        batch_size = BATCH_SIZE
+        batch_size=BATCH_SIZE,
     )
+
+    cm = compute_confusion_matrix(y_true, y_pred, num_classes=len(CIFAR10_CLASSES))
+    metrics = compute_metrics(cm)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     predictions_path = RESULTS_DIR / f"{model_name}_test_predictions.npz"
@@ -217,6 +222,15 @@ def test_model(model, test_loader, model_name):
         y_true=y_true,
         y_pred=y_pred,
     )
+
+    per_class_metrics = {
+        class_name: {
+            "precision": float(metrics["precision"][i]),
+            "recall": float(metrics["recall"][i]),
+            "f1": float(metrics["f1"][i]),
+        }
+        for i, class_name in enumerate(CIFAR10_CLASSES)
+    }
 
     test_results = {
         "model_name": model_name,
@@ -227,17 +241,34 @@ def test_model(model, test_loader, model_name):
         "loss_function": "CrossEntropyLoss",
         "device": DEVICE,
         "predictions_file": predictions_path.name,
+        "confusion_matrix": cm.tolist(),
+        "per_class_metrics": per_class_metrics,
     }
     test_results_path = RESULTS_DIR / f"{model_name}_test_results.json"
 
     with open(test_results_path, "w", encoding="utf-8") as file:
         json.dump(test_results, file, indent=4)
 
-    print(
-        f"Test - loss: {test_loss:.4f}, "
-        f"accuracy: {test_accuracy:.4%}"
-    )
-    print(f"Zapisano prawdziwe i przewidziane klasy: {predictions_path}")
+    print(f"\n=== Wyniki testu: {model_name} ===")
+    print(f"Test loss: {test_loss:.4f} | Test accuracy: {test_accuracy:.4%}")
+    print("\nMetryki dla poszczególnych klas:")
+    print(f"{'Klasa':<10} {'Precision':>10} {'Recall':>10} {'F1':>10}")
+    for i, class_name in enumerate(CIFAR10_CLASSES):
+        print(
+            f"{class_name:<10} "
+            f"{metrics['precision'][i]:>10.4f} "
+            f"{metrics['recall'][i]:>10.4f} "
+            f"{metrics['f1'][i]:>10.4f}"
+        )
+
+    print("\nMacierz pomyłek (wiersze = prawda, kolumny = predykcja):")
+    header = " " * 8 + " ".join(f"{c[:5]:>5}" for c in CIFAR10_CLASSES)
+    print(header)
+    for i, class_name in enumerate(CIFAR10_CLASSES):
+        row = " ".join(f"{cm[i, j]:>5d}" for j in range(len(CIFAR10_CLASSES)))
+        print(f"{class_name:<7} {row}")
+
+    print(f"\nZapisano predykcje: {predictions_path}")
     print(f"Zapisano wyniki testowe: {test_results_path}")
     return test_loss, test_accuracy
 
